@@ -1,0 +1,25 @@
+:8080 {
+	root * /srv
+	encode gzip zstd
+	file_server
+
+	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+	header /wasm/* Content-Type "application/wasm" {
+		?path *.wasm
+	}
+	header /sw.js Cache-Control "no-cache"
+	header /worklets/* Cache-Control "public, max-age=86400"
+	header X-Content-Type-Options "nosniff"
+}
+
+:8443 {
+	tls internal
+	root * /srv
+	encode gzip zstd
+	file_server
+
+	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+	header /sw.js Cache-Control "no-cache"
+	header /worklets/* Cache-Control "public, max-age=86400"
+	header X-Content-Type-Options "nosniff"
+}

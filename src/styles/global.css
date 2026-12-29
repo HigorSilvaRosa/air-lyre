@@ -1,0 +1,106 @@
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #07080a;
+  --color-chassis: #101217;
+  --color-ink: #f4f5f7;
+  --color-slate-muted: #98a0ae;
+  --color-string-cyan: #c8f4ff;
+  --color-string-gold: #fff1a8;
+  --color-string-magenta: #f5c6ff;
+  --color-string-mint: #c4ffe0;
+  --color-telemetry-ok: #4ade80;
+  --color-telemetry-cyan: #38bdf8;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-obsidian);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  :where(a:any-link, button, select):focus-visible {
+    outline: 2px solid var(--color-string-cyan);
+    outline-offset: 2px;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Progressive customizable select styling (appearance: base-select) */
+.scale-select {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink);
+  background-color: rgba(16, 18, 23, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+}
+
+.scale-select,
+.scale-select::picker(select) {
+  appearance: base-select;
+}
+
+.scale-select::picker(select) {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background-color: rgba(16, 18, 23, 0.96);
+  color: var(--color-ink);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem;
+  padding: 0.3rem;
+  backdrop-filter: blur(12px);
+}
+
+.scale-select::picker-icon {
+  color: var(--color-slate-muted);
+}
+
+.scale-select option {
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.5rem;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.scale-select option:hover,
+.scale-select option:checked {
+  background-color: rgba(200, 244, 255, 0.14);
+}
+
+.scale-select option::checkmark {
+  color: var(--color-string-cyan);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .control-pill-fade {
+    transition: opacity 220ms ease-out;
+  }
+}
+
+@media (pointer: coarse) {
+  .touch-target {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}

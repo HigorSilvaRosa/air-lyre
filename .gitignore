@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dev-dist/
+public/wasm/
+public/models/hand_landmarker.task
+.env
+.env.*
+*.log
+.DS_Store
